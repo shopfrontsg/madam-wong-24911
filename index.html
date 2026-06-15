@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madam Wong – Tailor | Toa Payoh, Singapore</title>
+  <meta name="description" content="Madam Wong is a trusted local tailor in Toa Payoh, Singapore, offering expert alterations and bespoke dress tailoring with a personal touch." />
+  <meta property="og:title" content="Madam Wong – Tailor | Toa Payoh, Singapore" />
+  <meta property="og:description" content="Expert alterations and bespoke dress tailoring in Toa Payoh. Visit Madam Wong today." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧵</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1c2b4a;
+      --navy-light: #2e4070;
+      --cream: #f9f4ec;
+      --cream-dark: #f0e8d8;
+      --gold: #b8963e;
+      --gold-light: #d4af5a;
+      --white: #ffffff;
+      --text-dark: #1a1a2e;
+      --text-mid: #444455;
+      --text-light: #7a7a8a;
+      --shadow: 0 4px 24px rgba(28,43,74,0.10);
+      --shadow-lg: 0 8px 40px rgba(28,43,74,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-size: 17px;
+      color: var(--text-dark);
+      background: var(--cream);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.25;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(28,43,74,0.96);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 60px;
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(150deg, var(--navy) 0%, var(--navy-light) 60%, #3a5080 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(184,150,62,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(184,150,62,0.08) 0%, transparent 50%);
+    }
+
+    #hero::after {
+      content: '🧵';
+      position: absolute;
+      font-size: 280px;
+      opacity: 0.04;
+      bottom: -40px;
+      right: -20px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(184,150,62,0.18);
+      border: 1px solid rgba(184,150,62,0.45);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 9vw, 5.5rem);
+      color: var(--white);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      color: var(--gold-light);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.05rem, 3vw, 1.3rem);
+      color: rgba(255,255,255,0.75);
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto 36px;
+      position: relative;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 16px 34px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 6px 28px rgba(37,211,102,0.38);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(37,211,102,0.50);
+    }
+
+    .btn-whatsapp i { font-size: 1.2rem; }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.35);
+      font-size: 1.3rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section {
+      padding: 72px 24px;
+    }
+
+    .section-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+
+    .divider {
+      width: 52px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 680px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .about-visual {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: 16px;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 90px;
+      box-shadow: var(--shadow-lg);
+      order: -1;
+    }
+
+    @media (min-width: 680px) {
+      .about-visual { order: 1; }
+    }
+
+    .about-text p {
+      color: var(--text-mid);
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    /* ── SERVICES ── */
+    #services {
+      background: var(--cream);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 500px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--gold);
+      transition: transform 0.22s, box-shadow 0.22s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-size: 1.2rem;
+    }
+
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .service-price {
+      display: inline-block;
+      background: var(--cream-dark);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 4px 14px;
+      border-radius: 100px;
+      letter-spacing: 0.02em;
+      align-self: flex-start;
+    }
+
+    /* ── HOURS ── */
+    #hours {
+      background: var(--navy);
+    }
+
+    #hours .section-title {
+      color: var(--white);
+    }
+
+    #hours .section-label {
+      color: var(--gold-light);
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.18s;
+    }
+
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row:hover { background: rgba(255,255,255,0.10); }
+
+    .hours-row.today {
+      background: rgba(184,150,62,0.18);
+      border-left: 4px solid var(--gold);
+    }
+
+    .hours-day {
+      font-weight: 700;
+      color: var(--white);
+      font-size: 1rem;
+      min-width: 110px;
+    }
+
+    .hours-time {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.97rem;
+    }
+
+    .badge-closed {
+      background: rgba(255,80,80,0.18);
+      color: #ff8080;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 100px;
+    }
+
+    .badge-open {
+      background: rgba(37,211,102,0.18);
+      color: #4ee88a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 100px;
+    }
+
+    /* ── LOCATION ── */
+    #location {
+      background: var(--cream-dark);
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 680px) {
+      .location-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+
+    .location-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .location-detail {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .location-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background: var(--navy);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-size: 1rem;
+    }
+
+    .location-detail-text strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .location-detail-text span {
+      color: var(--text-mid);
+      font-size: 1rem;
+    }
+
+    .map-wrapper {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      height: 280px;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--white);
+      text-align: center;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      margin-top: 32px;
+    }
+
+    @media (min-width: 500px) {
+      .contact-cards { flex-direction: row; justify-content: center; }
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 20px 28px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      min-width: 220px;
+      justify-content: center;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-card.whatsapp {
+      background: #25D366;
+      color: #fff;
+    }
+
+    .contact-card.phone {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .contact-card i { font-size: 1.3rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+
+    footer .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-brand">Madam Wong</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-badge"><i class="fa-solid fa-scissors" style="margin-right:6px;"></i>Master Tailor · Toa Payoh</div>
+    <h1 class="hero-title">Madam <span>Wong</span></h1>
+    <p class="hero-tagline">Crafting garments that fit your life — expert alterations and bespoke tailoring with decades of skill and heart.</p>
+    <a href="https://wa.me/6586525785" target="_blank" class="btn-whatsapp">
+      <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+    </a>
+    <div class="hero-scroll"><i class="fa-solid fa-chevron-down"></i></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="section-label">Our Story</p>
+          <h2 class="section-title">A Stitch Above the Rest</h2>
+          <div class="divider"></div>
+          <p>Madam Wong is a beloved neighbourhood tailor nestled in the heart of Toa Payoh, serving the community with precision, care, and an eye for detail that only comes with years of experience.</p>
+          <p>Whether you need a favourite dress taken in, a pair of trousers hemmed just right, or a brand-new outfit crafted from scratch, Madam Wong handles every piece as if it were her own — with patience, skill, and a warm smile.</p>
+          <p>Come as you are. Leave looking your absolute best.</p>
+        </div>
+        <div class="about-visual">🧵</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Our Services</h2>
+      <div class="divider"></div>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-scissors"></i></div>
+          <div class="service-name">Alterations</div>
+          <div class="service-price">from S$8</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-person-dress"></i></div>
+          <div class="service-name">Dress Tailoring</div>
+          <div class="service-price">from S$80</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section id="hours">
+    <div class="section-inner">
+      <p class="section-label">When to Visit</p>
+      <h2 class="section-title">Opening Hours</h2>
+      <div class="divider" style="background: linear-gradient(90deg, #b8963e, #d4af5a);"></div>
+      <div class="hours-grid">
+
+        <div class="hours-row">
+          <span class="hours-day">Monday</span>
+          <span class="hours-time">10:00 – 19:00</span>
+          <span class="badge-open">Open</span>
+        </div>
+
+        <div class="hours-row">
+          <span class="hours-day">Tuesday</span>
+          <span class="hours-time">10:00 – 19:00</span>
+          <span class="badge-open">Open</span>
+        </div>
+
+        <div class="hours-row">
+          <span class="hours-day">Wednesday</span>
+          <span class="hours-time">10:00 – 19:00</span>
+          <span class="badge-open">Open</span>
+        </div>
+
+        <div class="hours-row">
+          <span class="hours-day">Thursday</span>
+          <span class="hours-time">10:00 – 19:00</span>
+          <span class="badge-open">Open</span>
+        </div>
+
+        <div class="hours-row">
+          <span class="hours-day">Friday</span>
+          <span class="hours-time">10:00 – 19:00</span>
+          <span class="badge-open">Open</span>
+        </div>
+
+        <div class="hours-row">
+          <span class="hours-day">Saturday</span>
+          <span class="hours-time">10:00 – 19:00</span>
+          <span class="badge-open">Open</span>
+        </div>
+
+        <div class="hours-row">
+          <span class="hours-day">Sunday</span>
+          <span class="hours-time">—</span>
+          <span class="badge-closed">Closed</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location">
+    <div class="section-inner">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Our Location</h2>
+      <div class="divider"></div>
+      <div class="location-grid">
+        <div class="location-info">
+
+          <div class="location-detail">
+            <div class="location-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="location-detail-text">
+              <strong>Address</strong>
+              <span>190 Toa Payoh, #01-55, Singapore</span>
+            </div>
+          </div>
+
+          <div class="location-detail">
+            <div class="location-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="location-detail-text">
+              <strong>Hours</strong>
+              <span>Mon – Sat: 10:00 am – 7:00 pm</span>
+            </div>
+          </div>
+
+          <div class="location-detail">
+            <div class="location-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <div class="location-detail-text">
+              <strong>WhatsApp</strong>
+              <span>+65 8652 5785</span>
+            </div>
+          </div>
+
+          <a href="https://wa.me/6586525785" target="_blank" class="btn-whatsapp" style="align-self: flex-start; margin-top: 8px; font-size: 0.95rem; padding: 13px 26px;">
+            <i class="fa-brands fa-whatsapp"></i> Get Directions via WhatsApp
+          </a>
+
+        </div>
+
+        <div class="map-wrapper">
+          <iframe
+            src="https://maps.google.com/maps?q=190+Toa+Payoh+%2301-55+Singapore&output=embed"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Madam Wong location map">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="section-title">Contact Us</h2>
+      <div class="divider" style="margin: 0 auto 20px;"></div>
+      <p style="color: var(--text-mid); max-width: 460px; margin: 0 auto;">Have a question about your garment? Want to book a fitting? Reach out to Madam Wong — we'd love to hear from you.</p>
+      <div class="contact-cards">
+        <a href="https://wa.me/6586525785" target="_blank" class="contact-card whatsapp">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
+        </a>
+        <a href="tel:+6586525785" class="contact-card phone">
+          <i class="fa-solid fa-phone"></i> +65 8652 5785
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">Madam Wong</div>
+    <p>190 Toa Payoh, #01-55, Singapore</p>
+    <p style="margin-top: 10px;">© 2026 Madam Wong. All rights reserved. Proudly listed on <strong>ShopFront SG</strong>.</p>
+  </footer>
+
+</body>
+</html>
